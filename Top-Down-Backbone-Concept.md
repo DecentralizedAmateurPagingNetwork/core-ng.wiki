@@ -1,1 +1,39 @@
+# Overview
 ![](https://github.com/DecentralizedAmateurPagingNetwork/core-ng/raw/master/concept/Concept%20Version%202.0.png)
+
+# General description:
+## Main Ideas:
+* HamCloud
+* * 3 HAMCLOUD hosted central servers at the 3 data centers (Nürnberg, Essen, Aachen)
+* * Redundant setup with autofailover
+* * Single point of contact (DNS-RR, anycast, tbc)
+* * Central configuration Database with MariaDB and Galera as Multi-Master Setup
+* * * Account database
+* * * RIC assigment
+* * * Rubric-Number and Names assigment
+* * * Rubric-Content assigment
+* * * Transmitter configuration and Transmitter Telemetry storage
+* * * Transmitter-Groups assigment
+* * * Core configuration (members/Status/connected Transmitters)
+* * MQTT Cluster for real-time messages
+* * * Calls
+* * * Changes in Rubric-Content
+
+
+## SQL-Structure:
+See [https://raw.githubusercontent.com/DecentralizedAmateurPagingNetwork/core-ng/master/sql/create_tables_h2.sql](https://raw.githubusercontent.com/DecentralizedAmateurPagingNetwork/core-ng/master/sql/create_tables_h2.sql) (tbc)
+
+# MQTT Overview
+MQTT is used for all real time data transfer between DAPNET-Cores and the Hamcloud-Cluster. The Hamcloud-Cluster is a single-entry-multiple-server MQTT broker. All DAPNET-Cores connect to this broker in order to exchange real time messages like calls and rubrik-content. Database-Changes (Users, TX, Nodes, Rubric-Numbers/Names/TXGroups) are made by
+1. direct SQL-commands to the Galera Cluster 
+2. Announcents via MQTT, so spread the information to all DAPENT Cores (like RPC)
+
+In case of inconsitency, the Galera Cluster is always right.
+If the connection between the DAPNET-Core an the Hamcloud-Cluster is lost, the DAPNET-Core will request a database dump from the Galera Cluster to be up-to-date again. Timeout watchdogs for CORE-HamCloud-Connections have to be implemented.
+
+## MQTT Topic Structure
+All real-time info is distributed by MQTT topics. All DAPNET-Cores subscribe to all MQTT-topics. Web-Interfaces thus can be run on each DAPNET-Core, as all the information is present.
+
+transmitters/<call>/connstatus (Online, Offline, Non-Graceful offline)
+transmitters/<call>/txstatus (OnAir/OffAir)
+transmitters/<call>/
