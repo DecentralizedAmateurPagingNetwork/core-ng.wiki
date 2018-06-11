@@ -37,31 +37,41 @@ All real-time info is distributed by MQTT topics. All DAPNET-Cores subscribe to 
 Authentification for MQTT Subscribers and publishers is done by MQTT2SQL Interface https://github.com/jpmens/mosquitto-auth-plug
 
 ````
-transmitters/<call>/connstatus (Online, Offline, Non-Graceful offline)
-transmitters/<call>/telemetry/txstatus (OnAir/OffAir)
+transmitters/<call>/general/connstatus ENUM('ONLINE', 'OFFLINE', 'NON_GRACEFUL_OFFLINE') NOT NULL)
+transmitters/<call>/general/ntp_sync (BOOLEAN NOT NULL)
+transmitters/<call>/general/OS (LINXU/Windows/... tbd.)
+transmitters/<call>/general/kernel_version (tbd.)
+transmitters/<call>/general/last_update (DATETIME)
+transmitters/<call>/general/last_connect (DATETIME)
+transmitters/<call>/general/connected_since (DATETIME)
+transmitters/<call>/general/ip_address (VARCHAR(45))
+transmitters/<call>/general/device_type (VARCHAR(30))
+transmitters/<call>/general/device_version (VARCHAR(30))
+
+transmitters/<call>/telemetry/txstatus (ENUM('ONAIR', 'OFFAIR'))
+
 transmitters/<call>/telemetry/queue (Total)
 transmitters/<call>/telemetry/queue/prio1
 ...
 transmitters/<call>/telemetry/queue/prio5
+
 transmitters/<call>/telemetry/temperature/sensor1name
 transmitters/<call>/telemetry/temperature/sensor1value
 ...
 transmitters/<call>/telemetry/temperature/sensor4name
 transmitters/<call>/telemetry/temperature/sensor4value
-transmitters/<call>/telemetry/temperature/sensor4name
+
+transmitters/<call>/telemetry/power/forward
+transmitters/<call>/telemetry/power/reflected
+
 transmitters/<call>/configuration/timeslots ([0-F])
 transmitters/<call>/configuration/is_enabled (BOOLEAN NOT NULL)
 transmitters/<call>/configuration/usage_type (ENUM('PERSONAL', 'WIDERANGE') NOT NULL)
 transmitters/<call>/configuration/aprs_enabled (BOOLEAN NOT NULL)
-transmitters/<call>/configuration/last_update (DATETIME)
-transmitters/<call>/configuration/last_connect (DATETIME)
-transmitters/<call>/configuration/connected_since (DATETIME)
-transmitters/<call>/configuration/ip_address (VARCHAR(45))
-transmitters/<call>/configuration/device_type (VARCHAR(30))
-transmitters/<call>/configuration/device_version (VARCHAR(30))
 transmitters/<call>/configuration/node_id (INT)
 transmitters/<call>/configuration/latitude (DECIMAL(9, 6))
 transmitters/<call>/configuration/longitude (DECIMAL(9, 6))
+transmitters/<call>/configuration/location_name (VARCHAR(60))
 transmitters/<call>/configuration/rf_power (FLOAT)
 transmitters/<call>/configuration/antenna_agl (SMALLINT)
 transmitters/<call>/configuration/antenna_gain_dbi (FLOAT)
