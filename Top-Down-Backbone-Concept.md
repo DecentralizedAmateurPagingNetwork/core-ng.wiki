@@ -34,6 +34,9 @@ If the connection between the DAPNET-Core an the Hamcloud-Cluster is lost, the D
 ## MQTT Topic Structure
 All real-time info is distributed by MQTT topics. All DAPNET-Cores subscribe to all MQTT-topics. Web-Interfaces thus can be run on each DAPNET-Core, as all the information is present.
 
+Authentification for MQTT Subscribers and publishers is done by MQTT2SQL Interface https://github.com/jpmens/mosquitto-auth-plug
+
 transmitters/<call>/connstatus (Online, Offline, Non-Graceful offline)
-transmitters/<call>/txstatus (OnAir/OffAir)
-transmitters/<call>/
+transmitters/<call>/configuration/timeslots ([0-F])
+transmitters/<call>/telemetry/txstatus (OnAir/OffAir)
+transmitters/<call>/telemetry/queue (Total)
