@@ -37,10 +37,11 @@ All real-time info is distributed by MQTT topics. All DAPNET-Cores subscribe to 
 Authentification for MQTT Subscribers and publishers is done by MQTT2SQL Interface https://github.com/jpmens/mosquitto-auth-plug
 
 ````
-transmitters/<call>/general/connstatus ENUM('ONLINE', 'OFFLINE', 'NON_GRACEFUL_OFFLINE') NOT NULL)
-transmitters/<call>/general/ntp_sync (BOOLEAN NOT NULL)
-transmitters/<call>/general/OS (LINXU/Windows/... tbd.)
-transmitters/<call>/general/kernel_version (tbd.)
+transmitters/<call>/general/transmitterwritable/connstatus ENUM('ONLINE', 'OFFLINE', 'NON_GRACEFUL_OFFLINE') NOT NULL)
+transmitters/<call>/general/transmitterwritable/ntp_sync (BOOLEAN NOT NULL)
+transmitters/<call>/general/transmitterwritable/OS (LINXU/Windows/... tbd.)
+transmitters/<call>/general/transmitterwritable/kernel_version (tbd.)
+
 transmitters/<call>/general/last_update (DATETIME)
 transmitters/<call>/general/last_connect (DATETIME)
 transmitters/<call>/general/connected_since (DATETIME)
@@ -77,4 +78,8 @@ transmitters/<call>/configuration/antenna_agl (SMALLINT)
 transmitters/<call>/configuration/antenna_gain_dbi (FLOAT)
 transmitters/<call>/configuration/antenna_type (ENUM('OMNI', 'DIRECTIONAL'))
 transmitters/<call>/configuration/antenna_direction (SMALLINT)
+
+transmitters/<call>/transmissions/prio1
+...
+transmitters/<call>/transmissions/prio5
 ````
