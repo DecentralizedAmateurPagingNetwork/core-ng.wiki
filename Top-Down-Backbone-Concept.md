@@ -36,18 +36,19 @@ All real-time info is distributed by MQTT topics. All DAPNET-Cores subscribe to 
 
 Authentification for MQTT Subscribers and publishers is done by MQTT2SQL Interface https://github.com/jpmens/mosquitto-auth-plug
 
+## Transmitter topics
 ````
 transmitters/<call>/general/transmitterwritable/connstatus ENUM('ONLINE', 'OFFLINE', 'NON_GRACEFUL_OFFLINE') NOT NULL)
 transmitters/<call>/general/transmitterwritable/ntp_sync (BOOLEAN NOT NULL)
 transmitters/<call>/general/transmitterwritable/OS (LINXU/Windows/... tbd.)
 transmitters/<call>/general/transmitterwritable/kernel_version (tbd.)
+transmitters/<call>/general//transmitterwritable/device_type (VARCHAR(30))
+transmitters/<call>/general//transmitterwritable/device_version (VARCHAR(30))
 
 transmitters/<call>/general/last_update (DATETIME)
 transmitters/<call>/general/last_connect (DATETIME)
 transmitters/<call>/general/connected_since (DATETIME)
 transmitters/<call>/general/ip_address (VARCHAR(45))
-transmitters/<call>/general/device_type (VARCHAR(30))
-transmitters/<call>/general/device_version (VARCHAR(30))
 
 transmitters/<call>/telemetry/txstatus (ENUM('ONAIR', 'OFFAIR'))
 
@@ -83,3 +84,12 @@ transmitters/<call>/transmissions/prio1
 ...
 transmitters/<call>/transmissions/prio5
 ````
+## Node topics
+nodes/<nodename>/status
+nodes/<nodename>/last_update
+nodes/<nodename>/version
+nodes/<nodename>/ip_address
+nodes/<nodename>/latitude
+nodes/<nodename>/longitude
+
+
