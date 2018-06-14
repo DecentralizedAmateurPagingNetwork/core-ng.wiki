@@ -35,7 +35,7 @@
 * * * No connections between distributed Core possible
 * * * Discardes
 
-* * Option 2 promising
+* * Option 2 **promising**
 * * * Use of RabbitMQ as more sofisticated Middleware
 * * * Maybe RabbitMQ as Cluster in HAMCLOUD (Network connectivity mandatory, but that's possible)
 * * * Other Cores are connected by federations (or showel?)
