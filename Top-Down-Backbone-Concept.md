@@ -31,7 +31,29 @@
 * * Group 2: Data to be transmitted
 * * Option 1 not suitable
 * * * Use MQTT with brokers and bridges between brokers
-* * * No loop prevention, thus only top-don
+* * * No loop prevention, thus only top-down concept possible
+* * * No connections between distributed Core possible
+* * * Discardes
+
+* * Option 2 promising
+* * * Use of RabbitMQ as more sofisticated Middleware
+* * * Maybe RabbitMQ as Cluster in HAMCLOUD (Network connectivity mandatory, but that's possible)
+* * * Other Cores are connected by federations (or showel?)
+* * * Mesh topology seem possible without loops (TBC) (what is a suitable value for max-hop(TTL?) Depending on Topology?)
+* * * Unipager acts as RabbitMQ Client
+* * * Traffic to transmit by Unipager is organized by topic approach (e.g. <call>.txdata)
+* * * Open issue: Queue for Transmitter is maintained at Node 1, what happens to that queue if TX moves to Node 2? Delete Queue? Move Queue?
+* * * Open issue: 
+* * * For Database updates coming from REST API a distr. Node, use Mode RPC to broadcast changes in data
+* * * * Not nesessary for CouchDB
+* * * * For Galera-Setup: Push change to Galera Cluster and get actual change via SQL-Replication Slave connection. (:-|)
+
+* * Transmitters (Unipager, MMDVM and DAPNET-Proxy)
+* * At start try to get valid Core IPs via fixed seed URLs on HAMCLOUD instances and via dapnet.afu.rwth-aachen.description
+* * RabbitMQ Client connection to RabbitMQ Broker with failover
+* * Data to transmit and Timeslot-Config is got by subscribing to topic (bidirectional with Status feedback to DAPNET)
+* * Data to transmit is build up completly be emmiting Core; no need of database interactions afterwards on forwarding/distribution Cores
+
 
 ## SQL-Structure:
 See [https://raw.githubusercontent.com/DecentralizedAmateurPagingNetwork/core-ng/master/sql/create_tables_h2.sql](https://raw.githubusercontent.com/DecentralizedAmateurPagingNetwork/core-ng/master/sql/create_tables_h2.sql) (tbc)
