@@ -3,11 +3,8 @@
 
 # General description:
 ## Main Ideas:
-* HamCloud
-* * 3 HAMCLOUD hosted central servers at the 3 data centers (Nürnberg, Essen, Aachen)
-* * Redundant setup with autofailover
-* * Single point of contact (DNS-RR, anycast, tbc)
-* * Central configuration Database with MariaDB and Galera as Multi-Master Setup
+* Seperation of data into two groups:
+* * Group 1: "Database" "Static information"
 * * * Account database
 * * * RIC assigment
 * * * Rubric-Number and Names assigment
@@ -15,10 +12,26 @@
 * * * Transmitter configuration and Transmitter Telemetry storage
 * * * Transmitter-Groups assigment
 * * * Core configuration (members/Status/connected Transmitters)
-* * MQTT Cluster for real-time messages
-* * * Calls
-* * * Changes in Rubric-Content
 
+* * Distribution Option 1
+* * * Galera Cluster in Hamcloud is always right
+* * * (Re-)Starting Core gets database dump and stores this into local SQL Database
+* * * Update of local Database either via
+* * * * SQL Replication Slave
+* * * * This means Core Database is read only, updates on Database only in "online" mode with connection to HAMCLOUD possible.
+* * * * In Offline Mode no changes to Database are possible
+* * * * Network connection losses to HAMCLOUD are automatically recovered, as binlog of HAMCLOUD Galera Cluster is played back to Core upon reconnection (This may make the dump obsolet in other than first startup case)
+* * Distribution Option 2
+* * * Use of CouchDB as Database concept
+* * * Document based, NoSQL
+* * * Each Node rund CouchDB instance
+* * * Writes to every Node possible
+* * * In case of conflicts CouchDB-Instances in the HAMCLOUD are "always right"
+
+* * Group 2: Data to be transmitted
+* * Option 1 not suitable
+* * * Use MQTT with brokers and bridges between brokers
+* * * No loop prevention, thus only top-don
 
 ## SQL-Structure:
 See [https://raw.githubusercontent.com/DecentralizedAmateurPagingNetwork/core-ng/master/sql/create_tables_h2.sql](https://raw.githubusercontent.com/DecentralizedAmateurPagingNetwork/core-ng/master/sql/create_tables_h2.sql) (tbc)
