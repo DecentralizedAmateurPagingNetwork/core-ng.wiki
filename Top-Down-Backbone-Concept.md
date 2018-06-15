@@ -14,7 +14,7 @@
 * Transmitter-Groups assigment
 * Core configuration (members/Status/connected Transmitters)
 
-## Distribution Option 1
+## Distribution Option 1 (Top Down, Read Only at DAPNET Cores)
 * Galera Cluster in Hamcloud is always right
 * (Re-)Starting Core gets database dump and stores this into local SQL Database
 * Update of local Database either via
@@ -23,7 +23,7 @@
 * * In Offline Mode no changes to Database are possible
 * * Network connection losses to HAMCLOUD are automatically recovered, as binlog of HAMCLOUD Galera Cluster is played back to Core upon reconnection (This may make the dump obsolet in other than first startup case)
 
-## Distribution Option 2
+## Distribution Option 2 (All equal mesh with Hamcloud of "always right instance" for conflict solving)
 * Use of CouchDB as Database concept
 * Document based, NoSQL
 * Each Node rund CouchDB instance
@@ -44,7 +44,7 @@
 * * Not nesessary for CouchDB
 * * For Galera-Setup: Push change to Galera Cluster and get actual change via SQL-Replication Slave connection. (:-|)
 
-### Transmitters (Unipager, MMDVM and DAPNET-Proxy)
+## Transmitter connection (Unipager, MMDVM and DAPNET-Proxy)
 * At start try to get valid Core IPs via fixed seed URLs on HAMCLOUD instances and via dapnet.afu.rwth-aachen.description
 * RabbitMQ Client connection to RabbitMQ Broker with failover
 * Data to transmit and Timeslot-Config is got by subscribing to topic (bidirectional with Status feedback to DAPNET)
