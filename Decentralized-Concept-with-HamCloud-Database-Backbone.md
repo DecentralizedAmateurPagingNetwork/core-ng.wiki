@@ -14,19 +14,10 @@
 * Transmitter-Groups assigment
 * Core configuration (members/Status/connected Transmitters)
 
-## Distribution Option 1 (Top Down, Read Only at DAPNET Cores)
-* Galera Cluster in Hamcloud is always right
-* (Re-)Starting Core gets database dump and stores this into local SQL Database
-* Update of local Database either via
-* * SQL Replication Slave
-* * This means Core Database is read only, updates on Database only in "online" mode with connection to HAMCLOUD possible.
-* * In Offline Mode no changes to Database are possible
-* * Network connection losses to HAMCLOUD are automatically recovered, as binlog of HAMCLOUD Galera Cluster is played back to Core upon reconnection (This may make the dump obsolet in other than first startup case)
-
-## Distribution Option 2 (All equal mesh with Hamcloud of "always right instance" for conflict solving)
+## Distribution Option (All equal mesh with Hamcloud of "always right instance" for conflict solving)
 * Use of CouchDB as Database concept
 * Document based, NoSQL
-* Each Node rund CouchDB instance
+* Each Node runs CouchDB instance
 * Writes to every Node possible
 * In case of conflicts CouchDB-Instances in the HAMCLOUD are "always right"
 * Structure of document based DBs is already present in State.json export
@@ -34,22 +25,20 @@
 # Group 2: Data to be transmitted
 * Use of RabbitMQ as more sofisticated Middleware
 * Maybe RabbitMQ as Cluster in HAMCLOUD (Network connectivity mandatory, but that's possible)
-* Other Cores are connected by federations (or showel?)
+* Other Cores are connected by federations
 * Mesh topology seem possible without loops (TBC) (what is a suitable value for max-hop(TTL?) Depending on Topology?)
 * Unipager acts as RabbitMQ Client
 * Traffic to transmit by Unipager is organized by topic approach (e.g. <call>.txdata)
 * Open issue: Queue for Transmitter is maintained at Node 1, what happens to that queue if TX moves to Node 2? Delete Queue? Move Queue?
-* Open issue: 
+* Open issues: 
 * * For Database updates coming from REST API a distr. Node, use Mode RPC to broadcast changes in data
 * * Not nesessary for CouchDB
-* * For Galera-Setup: Push change to Galera Cluster and get actual change via SQL-Replication Slave connection. (:-|)
 
 ## Transmitter connection (Unipager, MMDVM and DAPNET-Proxy)
 * At start try to get valid Core IPs via fixed seed URLs on HAMCLOUD instances and via dapnet.afu.rwth-aachen.description
 * RabbitMQ Client connection to RabbitMQ Broker with failover
 * Data to transmit and Timeslot-Config is got by subscribing to topic (bidirectional with Status feedback to DAPNET)
-* Data to transmit is build up completly be emmiting Core; no need of database interactions afterwards on forwarding/distribution Cores
-
+* Data to transmit is build up completly by emmiting Core; no need of database interactions afterwards on forwarding/distribution Cores
 
 
 ## Transmitter topics (To be adapted to RabbitMQ topic notiation
